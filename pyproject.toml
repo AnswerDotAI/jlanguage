@@ -44,6 +44,7 @@ testpaths = ["tests"]
 addopts = "-q"
 
 [tool.nbdev]
+to_meta = ["export"]
 lib_path = "python/jlang"
 put_version_in_init = false
 
