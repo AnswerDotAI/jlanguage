@@ -1,5 +1,7 @@
 """The J programming language, with J sessions, IPython magics and a Jupyter kernel for Python.
 
+The [J programming language](https://www.jsoftware.com), installable with pip. The package also runs J from Python, with J sessions, IPython magics and a Jupyter kernel. This is an unofficial packaging, not affiliated with Jsoftware: J's home page is [jsoftware.com](https://www.jsoftware.com) and its official source is [jsoftware/jsource](https://github.com/jsoftware/jsource). The wheels contain the official J binary releases, unmodified, for Linux (x86_64, aarch64), macOS (Intel and Apple Silicon) and Windows (amd64, arm64).
+
 Modules:
 
 - `jlang.core`: Run the J language from Python and Jupyter through libj: sessions, magics and a Jupyter kernel."""
