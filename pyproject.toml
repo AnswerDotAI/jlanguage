@@ -18,7 +18,7 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
-dev = ["fastship>=0.1.9", "nbdev[exec]>=3.3.32", "ipython", "pytest", "conkernelclient>=0.0.23", "build", "wheel"]
+dev = ["fastship>=0.1.9", "nbdev[exec]>=3.3.36", "ipython", "pytest", "conkernelclient>=0.0.23", "build", "wheel"]
 
 [project.scripts]
 jconsole = "jlang:main"
@@ -45,6 +45,7 @@ addopts = "-q"
 
 [tool.nbdev]
 to_meta = ["export"]
+test_use_ipython = true
 lib_path = "python/jlang"
 put_version_in_init = false
 
