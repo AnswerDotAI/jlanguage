@@ -14,22 +14,21 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: AnswerDotAI/workflows/setup-uv@master
         with:
           python-version: '3.13'
       - run: python tools/fetch_j.py
-      - run: pip install -e '.[dev]'
-      - run: nbdev-test
-      - run: pytest
+      - run: uv pip install --system -e '.[dev]'
+      - run: ship-test
 
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: AnswerDotAI/workflows/setup-uv@master
         with:
           python-version: '3.13'
-      - run: pip install build wheel setuptools
+      - run: uv pip install --system build wheel setuptools
       - run: python tools/make_wheels.py
       - uses: actions/upload-artifact@v7
         with:

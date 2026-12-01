@@ -1,4 +1,6 @@
 "A Jupyter kernel for J, using kernmini's Python API."
+# - title: Jupyter kernel
+
 import sys
 from importlib.metadata import version
 from fastcore.xdg import xdg_config_home

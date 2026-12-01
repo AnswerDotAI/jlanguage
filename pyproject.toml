@@ -18,7 +18,7 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
-dev = ["fastship>=0.1.9", "nbdev[exec]>=3.3.36", "ipython", "pytest", "conkernelclient>=0.0.23", "build", "wheel"]
+dev = ["fastship>=0.1.18", "ipython", "pytest", "conkernelclient>=0.0.23", "build", "wheel"]
 
 [project.scripts]
 jconsole = "jlang:main"
@@ -43,11 +43,21 @@ include-package-data = false
 testpaths = ["tests"]
 addopts = "-q"
 
-[tool.nbdev]
-to_meta = ["export"]
-test_use_ipython = true
-lib_path = "python/jlang"
-put_version_in_init = false
-
 [tool.fastship]
 release = "tag"
+to-meta = ["export"]
+test-use-ipython = true
+lib-path = "python/jlang"
+math = "dollars"
+title = "jlanguage"
+site-url = "https://answerdotai.github.io/jlanguage"
+description = "The J programming language, with J sessions, IPython magics and a Jupyter kernel for Python."
+open-graph = true
+twitter-card = true
+toc = true
+css = "styles.css"
+
+[[tool.fastship.tools]]
+icon = "github"
+href = "https://github.com/AnswerDotAI/jlanguage"
+label = "GitHub"
