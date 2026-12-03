@@ -57,7 +57,7 @@ python tools/fetch_j.py
 pip install -e '.[dev]'
 ```
 
-Edit the notebooks, then run `nbdev-export` and `nbdev-readme` to regenerate the Python API and README. Run `nbdev-test` for the notebooks and `pytest` for the kernel and packaging tests. `python tools/make_wheels.py` creates all platform wheels.
+Edit the notebooks, then run `ship-export` and `ship-readme` to regenerate the Python API and README. Run `ship-test` to run the notebooks along with the `pytest` kernel and packaging tests. `python tools/make_wheels.py` creates all platform wheels.
 
 ## License
 
