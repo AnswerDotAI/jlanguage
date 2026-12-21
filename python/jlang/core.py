@@ -42,17 +42,10 @@ def __call__(self:J, code):
     return JOut(self.run(code)) or None
 
 # %% #edd79864
-def _nest(x, shape):
-    "Nest flat sequence `x` (row-major ravel) into `shape`"
-    if len(shape)<2: return x
-    n = len(x)//shape[0] if shape[0] else 0
-    return [_nest(x[i*n:(i+1)*n], shape[1:]) for i in range(shape[0])]
-
 @patch
 def getm(self:J, name):
     "Read noun `name` into Python: str for characters; int/float scalars and (nested) lists otherwise"
-    shape,x = self._j.get(name)
-    return _nest(x, shape) if shape or isinstance(x,str) else x[0]
+    return self._j.get(name)
 
 # %% #d8c04417
 @patch

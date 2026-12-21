@@ -9,6 +9,13 @@ _Callback = ct.WINFUNCTYPE if os.name=='nt' else ct.CFUNCTYPE
 class JError(Exception):
     "A J error, including its output and error display."
 
+def _nest(x, shape):
+    "Nest flat sequence `x` (row-major ravel) into `shape`"
+    if len(shape)<2: return x.decode(errors='replace') if isinstance(x,bytes) else x
+    rows,*dims = shape
+    n = math.prod(dims)
+    return [_nest(x[i*n:(i+1)*n], dims) for i in range(rows)]
+
 
 def _ravel(value):
     if not isinstance(value, (list,tuple)): return [],[value]
@@ -76,12 +83,11 @@ class _J:
         if self.api.JGetM(self.jt, name.encode(), *map(ct.byref, (kind,rank,shape,at))): raise JError(f'no noun: {name}')
         shape = list((_I*rank.value).from_address(shape.value)) if rank.value else []
         n = math.prod(shape)
-        if kind.value==2: data = ct.string_at(at.value, n).decode(errors='replace') if n else ''
-        else:
-            typ = {1:ct.c_ubyte, 4:_I, 8:ct.c_double}.get(kind.value)
-            if typ is None: raise JError(f'unsupported J type {kind.value} for: {name}')
-            data = list((typ*n).from_address(at.value)) if n else []
-        return shape,data
+        if kind.value==2: return _nest(ct.string_at(at.value, n) if n else b'', shape)
+        typ = {1:ct.c_ubyte, 4:_I, 8:ct.c_double}.get(kind.value)
+        if typ is None: raise JError(f'unsupported J type {kind.value} for: {name}')
+        data = list((typ*n).from_address(at.value)) if n else []
+        return _nest(data, shape) if shape else data[0]
 
     def set(self, name, items):
         self._check_thread()

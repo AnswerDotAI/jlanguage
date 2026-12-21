@@ -23,14 +23,14 @@ def archive_name(plat=sys.platform, machine=platform.machine()):
 
 @cache
 def checksums():
-    return dict(reversed(line.split()) for line in urllib.request.urlopen(BASEURL+'sha256sums').read().decode().strip().splitlines())
+    with urllib.request.urlopen(BASEURL+'sha256sums') as f: return dict(reversed(line.decode().split()) for line in f if line.strip())
 
 def fetch(fname, dl=ROOT/'downloads'):
     "Download `fname` into `dl` if not cached, and verify its sha256"
     dl.mkdir(exist_ok=True)
     p = dl/fname
     if not p.exists(): urllib.request.urlretrieve(BASEURL+fname, p)
-    assert hashlib.sha256(p.read_bytes()).hexdigest()==checksums()[fname], f'sha256 mismatch for {fname}'
+    if hashlib.sha256(p.read_bytes()).hexdigest()!=checksums()[fname]: raise ValueError(f'sha256 mismatch for {fname}')
     return p
 
 def archive_files(path):
