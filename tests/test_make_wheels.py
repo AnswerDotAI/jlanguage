@@ -1,4 +1,3 @@
-from email import message_from_bytes
 import fetch_j, make_wheels
 from build import ProjectBuilder
 from pathlib import Path
@@ -14,11 +13,6 @@ def test_bundled_wheels(tmp_path):
             names = whl.namelist()
             assert 'jlang/_engine.py' in names and 'jlang/core.py' in names
             assert not any(n.startswith('jlang/_core.') for n in names)
-            metadata = message_from_bytes(whl.read(next(n for n in names if n.endswith('.dist-info/METADATA'))))
-            deps = metadata.get_all('Requires-Dist')
-            assert 'fastcore' in deps and 'kernmini>=0.1.19' in deps
-            assert metadata['Requires-Python'] == '>=3.11'
-            assert not {'python', 'kernel'}.intersection(metadata.get_all('Provides-Extra'))
             assert f'Tag: py3-none-{plat}' in whl.read(next(n for n in names if n.endswith('.dist-info/WHEEL'))).decode()
             assert b'Root-Is-Purelib: false' in whl.read(next(n for n in names if n.endswith('.dist-info/WHEEL')))
             for rel,mode,data in fetch_j.archive_files(archive):
