@@ -8,7 +8,7 @@ version = "9.7.1.3"
 description = "The J programming language, with J sessions, IPython magics and a Jupyter kernel for Python."
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = ["fastcore", "kernmini>=0.1.19"]
+dependencies = ["fastcore", "kernmini>=0.1.29"]
 license = "GPL-3.0-or-later"
 authors = [{name = "Jeremy Howard", email = "github@jhoward.fastmail.fm"}]
 classifiers = [
