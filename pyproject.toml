@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "jlanguage"
-version = "9.7.1.3"
+version = "9.7.1.4"
 description = "The J programming language, with J sessions, IPython magics and a Jupyter kernel for Python."
 readme = "README.md"
 requires-python = ">=3.11"
