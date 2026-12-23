@@ -22,6 +22,8 @@ class JShell:
         self.banner = (await self.worker.call(lambda j:j.run("9!:14 ''"))).strip()
         return self
 
+    def bind_kernel(self, kernel): self.kernel = kernel
+
     def kernel_info(self):
         return dict(implementation='jlang', implementation_version=version('jlanguage'), banner=f'J {self.banner}',
             language_info=dict(name='J', version=self.banner.split('/')[0].lstrip('j'), mimetype='text/x-j', file_extension='.ijs'))
@@ -31,7 +33,8 @@ class JShell:
         except JError as e:
             text = str(e).rstrip()
             return dict(error=dict(ename='JError', evalue=text, traceback=[text]))
-        return dict(streams=[dict(name='stdout', text=text)] if text and not silent else [])
+        if text and not silent: self.kernel.stream('stdout', text)
+        return {}
 
     def interrupt(self): self.j.interrupt()
 
