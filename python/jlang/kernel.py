@@ -13,14 +13,17 @@ class JShell:
     async def start(cls):
         from kernmini import ThreadWorker
         self = cls()
-        self.worker = await ThreadWorker.start(J, stack_size=64 << 20)
-        self.j = await self.worker.call(lambda j:j)
+        self.worker = await ThreadWorker.start(self._start_j, stack_size=64 << 20)
+        return self
+
+    def _start_j(self):
+        self.j = J()
         startup = xdg_config_home()/'jlang'/'startup.ijs'
         if startup.exists():
-            try: await self.worker.call(lambda j:j.run(startup.read_text()))
+            try: self.j.run(startup.read_text())
             except JError as e: print(f'startup.ijs failed: {e}', file=sys.stderr)
-        self.banner = (await self.worker.call(lambda j:j.run("9!:14 ''"))).strip()
-        return self
+        self.banner = self.j.run("9!:14 ''").strip()
+        return self.j
 
     def bind_kernel(self, kernel): self.kernel = kernel
 
@@ -39,7 +42,7 @@ class JShell:
     def interrupt(self): self.j.interrupt()
 
     async def shutdown(self):
-        await self.worker.call(lambda j:j.close())
+        await self.worker.call(J.close)
         await self.worker.shutdown()
 
 
