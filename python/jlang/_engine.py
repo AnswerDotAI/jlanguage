@@ -24,7 +24,8 @@ def _ravel(value, flat):
     if not value: return (0,)
     items = iter(value)
     shape = _ravel(next(items), flat)
-    if any(_ravel(item, flat)!=shape for item in items): raise JError('the shape must be rectangular')
+    for item in items:
+        if _ravel(item, flat)!=shape: raise JError('the shape must be rectangular')
     return (len(value), *shape)
 
 
