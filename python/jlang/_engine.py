@@ -17,13 +17,15 @@ def _nest(x, shape):
     return [_nest(x[i*n:(i+1)*n], dims) for i in range(rows)]
 
 
-def _ravel(value):
-    if not isinstance(value, (list,tuple)): return [],[value]
-    if not value: return [0],[]
-    parts = [_ravel(item) for item in value]
-    shape = parts[0][0]
-    if any(dims!=shape for dims,_ in parts): raise JError('the shape must be rectangular')
-    return [len(value), *shape],[item for _,items in parts for item in items]
+def _ravel(value, flat):
+    if not isinstance(value, (list,tuple)):
+        flat.append(value)
+        return ()
+    if not value: return (0,)
+    items = iter(value)
+    shape = _ravel(next(items), flat)
+    if any(_ravel(item, flat)!=shape for item in items): raise JError('the shape must be rectangular')
+    return (len(value), *shape)
 
 
 class _J:
@@ -95,9 +97,10 @@ class _J:
             encoded = items.encode()
             shape,kind,data = [len(encoded)],_I(2),ct.create_string_buffer(encoded)
         else:
-            shape,items = _ravel(items)
-            typ = _I if all(isinstance(v,int) for v in items) else ct.c_double
-            kind,data = _I(4 if typ is _I else 8),(typ*len(items))(*items)
+            flat = []
+            shape = _ravel(items, flat)
+            typ = _I if all(isinstance(v,int) for v in flat) else ct.c_double
+            kind,data = _I(4 if typ is _I else 8),(typ*len(flat))(*flat)
         dims = (_I*len(shape))(*shape)
         rank,at_shape,at_data = _I(len(shape)),_I(ct.addressof(dims)),_I(ct.addressof(data))
         # JSetM returns the previous error flag; an empty sentence clears it.
